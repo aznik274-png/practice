@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MyShop Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2>MyShop</h2>
+  <div>
+    <input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProduct()">
+    🛒 <span id="cartCount">0</span>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</div>
+
+<!-- SIDE MENU -->
+<div class="menu" id="menu">
+  <button class="menu-item" onclick="showCategory('electronics')">Electronics</button>
+  <button class="menu-item" onclick="showCategory('clothes')">Clothes</button>
+  <button class="menu-item" onclick="showSection('cart')">Cart</button>
+  <button class="menu-item" onclick="showSection('checkout')">Checkout</button>
+  <button class="menu-item" onclick="showSection('about')">About</button>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+  <!-- LOGIN -->
+  <div id="login" class="section active">
+    <h1>Login</h1>
+    <input id="loginUsername" placeholder="Username"><br><br>
+    <input id="loginPassword" placeholder="Password" type="password"><br><br>
+    <button onclick="login()">Login</button>
+    <p id="loginMsg"></p>
+  </div>
+
+  <!-- HOME -->
+  <div id="home" class="section">
+    <h1>Welcome to MyShop Pro</h1>
+    <p>Use the menu on the right to browse categories 🛍️</p>
+  </div>
+
+  <!-- CATEGORY PRODUCTS -->
+  <div id="productsArea" class="section">
+    <h1 id="categoryTitle"></h1>
+    <div class="products" id="productsContainer"></div>
+  </div>
+
+  <!-- CART -->
+  <div id="cart" class="section">
+    <h1>Your Cart</h1>
+    <div id="cartItems"></div>
+    <h3>Total ₹<span id="total">0</span></h3>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div id="checkout" class="section">
+    <h1>Checkout</h1>
+    <input id="name" placeholder="Name"><br><br>
+    <input id="address" placeholder="Address"><br><br>
+    <input id="phone" placeholder="Phone"><br><br>
+    <button onclick="placeOrder()">Place Order</button>
+    <p id="orderMsg"></p>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="section">
+    <h1>About</h1>
+    <p>MyShop Pro with dynamic categories, search, cart, checkout, and responsive design.</p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
